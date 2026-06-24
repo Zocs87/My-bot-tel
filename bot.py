@@ -6,7 +6,7 @@ from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes, CommandHandler
 
 # ضع الـ token هنا
-BOT_TOKEN = "ضع_التوكن_هنا"
+BOT_TOKEN = "8441428676:AAHkssij7x_LIyoEjnE-1MFfHi-elW7c9aE"
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
