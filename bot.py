@@ -5,8 +5,7 @@ import yt_dlp
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes, CommandHandler
 
-# ضع الـ token هنا
-BOT_TOKEN = "8441428676:AAHkssij7x_LIyoEjnE-1MFfHi-elW7c9aE"
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -55,7 +54,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 info = ydl.extract_info(text, download=True)
                 filename = ydl.prepare_filename(info)
 
-                # البحث عن الملف إذا تغير الامتداد
                 if not os.path.exists(filename):
                     files = os.listdir(tmpdir)
                     if files:
@@ -76,12 +74,15 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 def main():
+    if not BOT_TOKEN:
+        raise ValueError("BOT_TOKEN غير موجود!")
+    
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
 
     print("✅ البوت يعمل...")
-    app.run_polling()
+    app.run_polling(drop_pending_updates=True)
 
 
 if __name__ == "__main__":
